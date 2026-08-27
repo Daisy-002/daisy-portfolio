@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  cursor: default;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: "Inter", sans-serif;
+}
+
+::selection {
+  background: #5B6EF5;
+  color: #0B0B0D;
+}
+
+/* thin custom scrollbar to match the aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0B0D;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a30;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html { scroll-snap-type: y mandatory; }
+section[id] { scroll-snap-align: start; scroll-snap-stop: always; min-height: 100svh; }
+.ribbon { position:absolute; width:58vw; height:12vw; min-width:520px; border-radius:999px; filter: blur(18px); opacity:.16; transform:rotate(-28deg); border:1px solid rgba(255,255,255,.16); }
+.ribbon::after { content:""; position:absolute; inset:22%; border-radius:inherit; background:linear-gradient(90deg, rgba(91,110,245,.9), rgba(232,84,42,.75), rgba(91,110,245,.1)); filter:blur(28px); }
+.ribbon-one { top:5%; right:-28%; animation:ribbonFloat 14s ease-in-out infinite alternate; }
+.ribbon-two { top:44%; left:-38%; transform:rotate(35deg); animation:ribbonFloat2 17s ease-in-out infinite alternate; }
+.ribbon-three { bottom:2%; right:-35%; height:7vw; opacity:.1; animation:ribbonFloat 20s linear infinite alternate; }
+@keyframes ribbonFloat { from { margin-top:-2vw; margin-left:0; } to { margin-top:4vw; margin-left:-5vw; } }
+@keyframes ribbonFloat2 { from { margin-top:4vw; margin-left:-3vw; } to { margin-top:-4vw; margin-left:5vw; } }
+.section-orbit::before { content:""; position:absolute; width:36vw; height:36vw; border:1px solid rgba(255,255,255,.055); border-radius:50%; right:-12vw; top:12%; }
+.section-orbit::after { content:""; position:absolute; width:22vw; height:22vw; border:1px dashed rgba(91,110,245,.16); border-radius:50%; left:7%; bottom:9%; animation:spin 45s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+/* stronger, visible scroll ribbons */
+.ribbon { filter: blur(10px); opacity:.42; border:2px solid rgba(255,255,255,.28); box-shadow:0 0 80px rgba(91,110,245,.20), inset 0 0 55px rgba(232,84,42,.14); }
+.ribbon::after { inset:16%; filter:blur(18px); background:linear-gradient(90deg, rgba(91,110,245,1), rgba(232,84,42,.95), rgba(91,110,245,.5)); }
+.ribbon-one { top:10%; right:-18%; }
+.ribbon-two { top:42%; left:-24%; }
+.ribbon-three { bottom:10%; right:-20%; opacity:.30; }
+@media (max-width: 640px) { .ribbon { min-width:360px; width:115vw; height:24vw; opacity:.36; } }
+/* visible flowing ribbons */
+.ribbon { opacity:.62 !important; filter:blur(3px) !important; border-color:rgba(255,255,255,.38) !important; background:linear-gradient(90deg,rgba(91,110,245,.16),rgba(232,84,42,.1),rgba(91,110,245,.18)); }
+.ribbon::after { opacity:.95; }
